@@ -5,8 +5,8 @@ pub struct S3Fs {
 }
 
 ///|
-pub fn S3Fs::new(client : @s3client.S3Client, prefix? : String = "") -> S3Fs {
-  { client, prefix }
+pub fn S3Fs::new(client : @s3client.S3Client, prefix~ : String = "") -> S3Fs {
+  { client, prefix, }
 }
 
 // --- Helpers ---
