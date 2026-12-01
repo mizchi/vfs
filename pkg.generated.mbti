@@ -19,23 +19,26 @@ pub suberror VfsError {
 pub fn VfsError::to_string(Self) -> String
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub struct Snapshot {
   dirs : Array[String]
   files : Array[SnapshotFile]
-} derive(Eq, @debug.Debug)
+}
 pub impl Show for Snapshot
 
+#derive(Eq, @debug.Debug)
 pub struct SnapshotFile {
   path : String
   data : Bytes
-} derive(Eq, @debug.Debug)
+}
 pub impl Show for SnapshotFile
 
+#derive(Eq, @debug.Debug)
 pub(all) enum VfsEvent {
   Write(String)
   Remove(String)
   Mkdir(String)
-} derive(Eq, @debug.Debug)
+}
 pub impl Show for VfsEvent
 
 // Type aliases

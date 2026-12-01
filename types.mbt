@@ -37,10 +37,11 @@ pub(open) trait ReadableFileSystem {
 
 ///|
 /// Snapshot file entry for bulk export/import.
+#derive(Eq, Debug)
 pub struct SnapshotFile {
   path : String
   data : Bytes
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl Show for SnapshotFile with fn output(self, logger) {
@@ -53,10 +54,11 @@ pub impl Show for SnapshotFile with fn output(self, logger) {
 
 ///|
 /// Full snapshot of a filesystem state.
+#derive(Eq, Debug)
 pub struct Snapshot {
   dirs : Array[String]
   files : Array[SnapshotFile]
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl Show for Snapshot with fn output(self, logger) {
@@ -84,13 +86,13 @@ pub impl Show for Snapshot with fn output(self, logger) {
 ///|
 /// Helper to create SnapshotFile.
 pub fn snapshot_file(path : String, data : Bytes) -> SnapshotFile {
-  { path, data }
+  { path, data, }
 }
 
 ///|
 /// Helper to create Snapshot.
 pub fn snapshot(dirs : Array[String], files : Array[SnapshotFile]) -> Snapshot {
-  { dirs, files }
+  { dirs, files, }
 }
 
 ///|
@@ -110,11 +112,12 @@ pub(open) trait Flushable {
 
 ///|
 /// Event types for inter-tab notification.
+#derive(Eq, Debug)
 pub(all) enum VfsEvent {
   Write(String)
   Remove(String)
   Mkdir(String)
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl Show for VfsEvent with fn output(self, logger) {

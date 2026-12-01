@@ -3,9 +3,10 @@ name = "mizchi/vfs"
 version = "0.2.3"
 
 import {
-  "moonbitlang/async@0.20.5",
-  "mizchi/s3@0.1.0",
-  "mizchi/js@0.12.1",
+  "moonbitlang/async@0.22.11",
+  "mizchi/s3@0.1.1",
+  "mizchi/js_core@0.13.1",
+  "mizchi/js_node@0.13.1",
 }
 
 repository = "https://github.com/mizchi/vfs"

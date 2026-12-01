@@ -1,0 +1,31 @@
+name: MoonBit compatibility
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  compatibility:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Install latest MoonBit
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Check and build all targets
+        run: |
+          moon version --all
+          moon update
+          moon fmt --check
+          moon check --target all
+          moon build --target all
+      - name: Test all targets
+        run: moon test --target all

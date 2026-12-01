@@ -5,15 +5,15 @@ pub struct IndexedDbFs {
   priv inner : @memory.MemoryFs
   priv db_name : String
   priv mut dirty : Bool
-  priv mut write_count : Int
-  priv auto_flush_threshold : Int
+  priv mut write_count : Int32
+  priv auto_flush_threshold : Int32
 }
 
 ///|
 /// Create a new IndexedDbFs. Call `hydrate()` after creation to load from IDB.
 pub fn IndexedDbFs::new(
-  db_name? : String = "mizchi-vfs",
-  auto_flush_threshold? : Int = 0,
+  db_name~ : String = "mizchi-vfs",
+  auto_flush_threshold~ : Int32 = 0,
 ) -> IndexedDbFs {
   {
     inner: @memory.MemoryFs::new(),
@@ -27,8 +27,8 @@ pub fn IndexedDbFs::new(
 ///|
 /// Factory: create and hydrate from IDB in one step.
 pub async fn IndexedDbFs::create(
-  db_name? : String = "mizchi-vfs",
-  auto_flush_threshold? : Int = 0,
+  db_name~ : String = "mizchi-vfs",
+  auto_flush_threshold~ : Int32 = 0,
 ) -> IndexedDbFs raise @vfs.VfsError {
   let fs = IndexedDbFs::new(db_name~, auto_flush_threshold~)
   fs.hydrate()

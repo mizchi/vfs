@@ -1,8 +1,8 @@
 import {
   "mizchi/vfs",
   "mizchi/vfs/src/path",
-  "mizchi/js/core",
-  "mizchi/js/node/sqlite",
+  "mizchi/js_core" @core,
+  "mizchi/js_node/sqlite",
 }
 
 options(

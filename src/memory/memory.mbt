@@ -13,7 +13,7 @@ pub fn MemoryFs::new() -> MemoryFs {
   dirs.add("/")
   let children : Map[String, Set[String]] = Map([])
   children["/"] = Set([])
-  { files: Map([]), dirs, children }
+  { files: Map([]), dirs, children, }
 }
 
 ///|
